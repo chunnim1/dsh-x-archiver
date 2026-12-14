@@ -1,0 +1,7 @@
+# 把本包的 skills/ 目录注册进 DSH 技能发现流程。
+# 路径用 createRequire 从「本包」反查，因此不管装在哪个哈希目录下都能找到。
+- id: skill-filesystem
+  config:
+    customSkillDirs:
+      - !!js >-
+        process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-x-archiver/package.json')), 'skills')

@@ -1,0 +1,21 @@
+{
+  "name": "dsh-x-archiver",
+  "version": "1.0.0",
+  "description": "DSH bundle plugin that ships the x-archiver skill: archive an X (Twitter) account's tweets and original media (images, videos, GIFs) to G:\\推特.",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "cordis.patch.yml",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

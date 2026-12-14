@@ -28,16 +28,17 @@ whenToUse: 用户说"下载这个博主的推文/图片/视频"、"把 XX 的推
 拿到博主 handle（主页 `https://x.com/<handle>` 里的 `<handle>`，去掉 `@` 和首尾空格），然后调用脚本：
 
 ```
-python "C:\Users\Admin\.dsh\skills\x-archiver\scripts\x_archive.py" <handle>
+python "<本skill目录>\scripts\x_archive.py" <handle>
 ```
 一次多个博主（空格分隔，最后统一清一次重复文件+回收站）：
 ```
-python "C:\Users\Admin\.dsh\skills\x-archiver\scripts\x_archive.py" <handle1> <handle2> <handle3>
+python "<本skill目录>\scripts\x_archive.py" <handle1> <handle2> <handle3>
 ```
 
-> **本机用哪个 python**：`python` 若报 `No module named 'selenium'`，就改用系统 Python 3.12（selenium 装在那里）：
-> `& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" "C:\Users\Admin\.dsh\skills\x-archiver\scripts\x_archive.py" <handle>`
-> 判断方法：先跑 `python -c "import selenium"`，能通过就用 `python`，否则用上面的 3.12 完整路径。
+`<本skill目录>` 即本 SKILL.md 所在的目录（运行环境中注入的 skill_resources 基目录），一般形如 `<skill根目录>\x-archiver`。
+
+> **用哪个 python**：`python` 若报 `No module named 'selenium'`，说明当前解释器没装 selenium。判断方法：先跑 `python -c "import selenium"`，能通过就用 `python`；否则用任意装了 selenium 的 Python 3.10+ 完整路径，例如：
+> `"<你的Python312路径>\python.exe" "<本skill目录>\scripts\x_archive.py" <handle>`
 
 换机后以注入的 skill_resources 基目录为准，脚本在 `<基目录>\scripts\x_archive.py`。
 
